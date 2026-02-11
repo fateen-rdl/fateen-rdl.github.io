@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammed Fateen Shajahan | Software Engineer</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --bg: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-tertiary: #f1f5f9;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1rem 2rem;
+    }
+
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.3s;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-secondary) 100%);
+    }
+
+    .hero-content { max-width: 800px; }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero h1 .wave { 
+      display: inline-block;
+      animation: wave 2s infinite;
+      transform-origin: 70% 70%;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(20deg); }
+    }
+
+    .hero h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .typing-container {
+      height: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .typing-text {
+      font-family: 'Fira Code', monospace;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .typing-text::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .social-links {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-secondary);
+      max-width: 100%;
+      padding-left: calc((100% - 1200px) / 2 + 2rem);
+      padding-right: calc((100% - 1200px) / 2 + 2rem);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* About */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-content strong {
+      color: var(--text);
+    }
+
+    /* Experience */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+      transition: transform 0.3s;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(5px);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timeline-header h3 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .timeline-header .company {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .timeline-header .date {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      color: var(--text-secondary);
+    }
+
+    .timeline-item li {
+      padding-left: 1.5rem;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 1.5rem;
+      color: white;
+    }
+
+    .project-header h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-header .tech {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+    }
+
+    .project-body p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .project-body ul {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .project-body li {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-body li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-category h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--bg-tertiary);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Education */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .education-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .education-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .education-card .icon {
+      width: 60px;
+      height: 60px;
+      background: var(--bg-tertiary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .education-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .education-card .degree {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .education-card .details {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-content p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    footer p {
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section:nth-child(even) { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="#hero" class="logo">MFS</a>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Hi <span class="wave">👋</span>, I'm Fateen</h1>
+      <h2>MS Computer Science @ Northeastern University</h2>
+      <div class="typing-container">
+        <span class="typing-text" id="typing"></span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+        <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Contact Me</a>
+      </div>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/mfshajahan" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/fateen-rdl" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:mfateen2405@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <p>I'm a <strong>Software Engineer</strong> with production experience building <strong>full-stack applications, cybersecurity tools, and LLM/NLP systems</strong>. Currently pursuing my MS in Computer Science at Northeastern University.</p>
+      <p>At <strong>Riverdale Software Solutions</strong>, I worked on the MERN stack building cybersecurity tools, optimized MongoDB queries with Redis caching achieving <strong>35% performance improvement</strong>, and developed an LLM-based email threat detection system.</p>
+      <p>At <strong>CloudQ IT Services</strong>, I engineered forecasting models with Salesforce Einstein Analytics improving prediction accuracy by <strong>20%</strong>, and led security initiatives reducing vulnerabilities by <strong>30%</strong>.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <h3>Full-Stack Developer</h3>
+            <span class="company">Riverdale Software Solutions Pvt. Ltd.</span>
+          </div>
+          <span class="date">July 2024 – July 2025</span>
+        </div>
+        <ul>
+          <li>Utilized rate-limiting and optimized endpoints with MERN stack, reducing API errors by <strong>30%</strong> and improving response times by <strong>25%</strong></li>
+          <li>Implemented Redis caching and MongoDB index optimization, improving query performance by <strong>35%</strong></li>
+          <li>Developed LLM/NLP model to parse and validate email authenticity for cybersecurity tool</li>
+          <li>Deployed applications on AWS using Docker and Docker Compose</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <h3>Salesforce Developer</h3>
+            <span class="company">CloudQ IT Services Private Limited</span>
+          </div>
+          <span class="date">Sep 2023 – June 2024</span>
+        </div>
+        <ul>
+          <li>Engineered forecasting models using Salesforce Einstein Analytics and Tableau, improving sales prediction by <strong>20%</strong></li>
+          <li>Led security hardening initiatives with access controls and monitoring, reducing vulnerabilities by <strong>30%</strong></li>
+          <li>Developed custom Apex classes, Lightning Web Components, and automated workflows</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <h3>LLM-based Email Threat Detection</h3>
+          <div class="tech">Python • PyTorch • Flask • MongoDB • Docker</div>
+        </div>
+        <div class="project-body">
+          <p>Production-ready email security system using fine-tuned language models.</p>
+          <ul>
+            <li>Fine-tuned LLM with custom tokenization</li>
+            <li>Detects phishing & impersonation attacks</li>
+            <li>Flask API with MongoDB backend</li>
+            <li>Containerized with Docker Compose</li>
+          </ul>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Intelligent Document Similarity API</h3>
+          <div class="tech">Python • Flask • spaCy • MongoDB • Redis</div>
+        </div>
+        <div class="project-body">
+          <p>High-performance plagiarism detection API using transformer embeddings.</p>
+          <ul>
+            <li>92% accuracy on 10,000+ document pairs</li>
+            <li>Response time under 200ms</li>
+            <li>Handles 500+ concurrent requests</li>
+            <li>Redis caching + MongoDB indexing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Deep Learning Audio Classification</h3>
+          <div class="tech">Python • PyTorch • Librosa • CUDA</div>
+        </div>
+        <div class="project-body">
+          <p>End-to-end audio classification pipeline with custom CNN architecture.</p>
+          <ul>
+            <li>89% accuracy across 50+ categories</li>
+            <li>Custom 6-layer CNN with batch norm</li>
+            <li>Mel-spectrogram & MFCC features</li>
+            <li>CUDA GPU acceleration (60% faster)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>AI Resume Analyzer</h3>
+          <div class="tech">React • Vite • JavaScript</div>
+        </div>
+        <div class="project-body">
+          <p>Intelligent resume analysis application with modern frontend tooling.</p>
+          <ul>
+            <li>Built with React + Vite</li>
+            <li>AI-powered analysis features</li>
+            <li>Modern, responsive UI</li>
+            <li>Open source on GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3><i class="fas fa-code"></i> Languages</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C/C++</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-layer-group"></i> Frameworks & Libraries</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">spaCy</span>
+          <span class="skill-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-database"></i> Databases</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Salesforce</span>
+          <span class="skill-tag">Tableau</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="education-grid">
+      <div class="education-card">
+        <div class="icon"><i class="fas fa-university"></i></div>
+        <h3>Northeastern University</h3>
+        <div class="degree">MS Computer Science</div>
+        <div class="details">Sep 2025 – Present<br>Boston, MA</div>
+      </div>
+      <div class="education-card">
+        <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Vellore Institute of Technology</h3>
+        <div class="degree">BTech ECE</div>
+        <div class="details">July 2019 – Aug 2023<br>CGPA: 8.42</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Let's Connect!</h2>
+    <div class="contact-content">
+      <p>I'm currently seeking Summer 2026 SWE internships. Have an opportunity or want to collaborate? Let's talk!</p>
+      <div class="contact-buttons">
+        <a href="mailto:mfateen2405@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+        <a href="https://linkedin.com/in/mfshajahan" target="_blank" class="btn btn-secondary"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Muhammed Fateen Shajahan • Built with curiosity and code</p>
+  </footer>
+
+  <script>
+    const phrases = [
+      "Full-Stack Developer | LLM & NLP Engineer",
+      "Building Scalable Systems + ML Applications",
+      "Cybersecurity Tools & Cloud Infrastructure",
+      "Seeking Summer 2026 SWE Internships"
+    ];
+    let phraseIndex = 0, charIndex = 0, isDeleting = false;
+    const typingEl = document.getElementById('typing');
+
+    function type() {
+      const current = phrases[phraseIndex];
+      typingEl.textContent = isDeleting 
+        ? current.substring(0, charIndex--) 
+        : current.substring(0, charIndex++);
+
+      let delay = isDeleting ? 30 : 50;
+
+      if (!isDeleting && charIndex === current.length + 1) {
+        delay = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 500;
+      }
+      setTimeout(type, delay);
+    }
+    type();
+  </script>
+</body>
+</html>
